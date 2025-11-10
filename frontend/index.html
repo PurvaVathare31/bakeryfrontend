@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Balaji Bakers - Distributor Portal</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<script>
+  const isLoggedIn = sessionStorage.getItem("distributorName");
+
+  if (!isLoggedIn) {
+    window.location.href = "login.html";
+  }
+</script>
+<button onclick="logout()" style="background:#a96c34;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;">Logout</button>
+
+<script>
+  function logout() {
+   sessionStorage.clear();
+
+    window.location.href = "login.html";
+  }
+</script>
+
+<body>
+<nav class="navbar">
+<div class="logo">Balaji Bakers</div>
+<ul class="nav-links">
+
+<li><a href="#" id="logoutLink">Logout</a></li>
+
+</ul>
+</nav>
+<button 
+  onclick="logout()" 
+  style="background:#c47f3f;color:#fff;border:none;padding:10px 18px;
+         border-radius:8px;cursor:pointer;font-weight:500;">
+  Logout
+</button>
+<script>
+  function logout() {
+    // Clear session data
+    sessionStorage.clear();
+
+    // Redirect to login page
+    window.location.href = "login.html";
+  }
+</script>
+
+<section id="home" class="hero">
+<img src="https://img.freepik.com/free-vector/hand-drawn-patternbackground_23-2150820517.jpg" alt="Delicious Cake" width="100%" height="400" />
+</section>
+<section id="products" class="products">
+<h2>Explore Our Products</h2>
+<div id="products-container" class="products-grid"></div>
+</section>
+<div id="cart-section"></div>
+
+<!-- Order Modal -->
+<div id="orderModal" class="modal">
+<div class="modal-content">
+<span id="closeModal" class="close">&times;</span>
+<h2>Order Details</h2>
+<p><strong>Product:</strong> <span id="modalProductName"></span></p>
+<p><strong>Weight:</strong> <span id="modalWeight"></span></p>
+<p><strong>Counter Rate:</strong> <span id="modalCounterRate"></span></p>
+<p><strong>MRP:</strong> <span id="modalMRP"></span></p>
+<label for="quantity">Quantity:</label>
+<input type="number" id="quantity" min="1" value="1" />
+<button id="confirmOrder">Confirm Order</button>
+</div>
+</div>
+<!-- Auth Modal (login/register) -->
+<div id="authModal" class="modal">
+<div class="modal-content">
+<span id="closeAuth" class="close">&times;</span>
+<div id="authForms">
+<form id="loginForm" style="display:none">
+<h2>Distributor Login</h2>
+<label>Email</label>
+<input type="email" id="loginEmail" required />
+<label>Password</label>
+<input type="password" id="loginPassword" required />
+<button type="submit">Login</button>
+</form>
+<form id="registerForm" style="display:none">
+<h2>Distributor Register</h2>
+<label>Name</label>
+<input type="text" id="regName" required />
+<label>Email</label>
+<input type="email" id="regEmail" required />
+<label>Phone</label>
+<input type="text" id="regPhone" />
+<label>Password</label>
+<input type="password" id="regPassword" required />
+<button type="submit">Register</button>
+</form>
+</div>
+</div>
+</div>
+<footer id="contact" class="footer">
+<div class="footer-section">
+<h3>About</h3>
+<p><strong>Balaji Bakers</strong></p>
+<p>Address: Gate No.884,892 Khanjire Industrial Estate, Shahapur,
+Ichalkaranji 416115</p>
+</div>
+<div class="footer-section">
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h3>Contact Us</h3>
+<p>Phone:+919130057300</p>
+<p>Email: info@balajibakery.com</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

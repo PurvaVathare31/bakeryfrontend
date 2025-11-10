@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balaji Bakers Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: #fff8f0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .login-container h2 {
+      color: #7b3f00;
+      margin-bottom: 25px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #d8bfa3;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .login-container button {
+      width: 100%;
+      background-color: #c47f3f;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-container button:hover {
+      background-color: #a96c34;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Distributor Login</h2>
+    <form id="loginForm">
+      <input type="text" id="name" placeholder="Enter Name" required />
+      <input type="tel" id="phone" placeholder="Enter Phone Number" required />
+      <input type="password" id="password" placeholder="Enter Password" required />
+      <div class="error" id="errorMsg"></div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!name || !phone || !password) {
+        document.getElementById("errorMsg").textContent = "Please fill all fields.";
+        return;
+      }
+
+      if (password === "balajibakery25") {
+        // Store user info (optional)
+       sessionStorage.setItem("distributorName", name);
+sessionStorage.setItem("distributorPhone", phone);
+
+
+        // Redirect to main site
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("errorMsg").textContent = "Incorrect password!";
+      }
+    });
+  </script>
+</body>
+</html>
